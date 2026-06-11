@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilates Identity Map — 나만의 색 찾기</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg2: #f7f7f5;
+    --bg3: #f0efe9;
+    --text: #1a1a1a;
+    --text2: #6b6b6b;
+    --text3: #a0a09a;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.2);
+    --border3: rgba(0,0,0,0.35);
+    --radius: 8px;
+    --radius-lg: 12px;
+    --font: 'Noto Sans KR', -apple-system, sans-serif;
+    --mono: 'Courier New', monospace;
+    --serif: Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a1a;
+      --bg2: #242424;
+      --bg3: #2e2e2e;
+      --text: #f0efe9;
+      --text2: #a0a09a;
+      --text3: #6b6b6b;
+      --border: rgba(255,255,255,0.1);
+      --border2: rgba(255,255,255,0.2);
+      --border3: rgba(255,255,255,0.35);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background: var(--bg3);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap');
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 0 1.5rem 4rem;
+  }
+
+  .cover {
+    padding: 3rem 0 2.5rem;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: .75rem;
+  }
+  .big-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: .6rem;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.75;
+  }
+  .meta-small {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 1rem;
+    font-family: var(--mono);
+  }
+
+  .prog-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 1.5rem 0;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 0.75rem 0;
+    z-index: 10;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .prog-track {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: var(--text2);
+    border-radius: 2px;
+    transition: width .4s ease;
+    width: 0%;
+  }
+  .prog-lbl {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--text3);
+    min-width: 40px;
+    text-align: right;
+  }
+
+  .part { display: none; animation: fi .35s ease; padding-top: 1.5rem; }
+  .part.active { display: block; }
+  @keyframes fi { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+  .screen { display: none; animation: fi .4s ease; }
+  .screen.active { display: block; }
+
+  .pnum {
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: .4rem;
+    font-family: var(--mono);
+  }
+  .ptitle {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: .5rem;
+  }
+  .pdesc { font-size: 13px; color: var(--text2); line-height: 1.7; margin-bottom: 1.75rem; }
+
+  .qblock { margin-bottom: 1.75rem; }
+  .qlabel { font-size: 15px; line-height: 1.6; margin-bottom: .7rem; }
+  .qsub { font-size: 12px; color: var(--text2); margin-bottom: .7rem; line-height: 1.6; }
+
+  .checks { display: flex; flex-direction: column; gap: 6px; }
+  .ci {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 13px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all .15s ease;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text);
+    user-select: none;
+    background: var(--bg);
+  }
+  .ci:hover { border-color: var(--border2); background: var(--bg2); }
+  .ci.checked { border-color: var(--border3); background: var(--bg2); }
+  .cbox {
+    width: 16px; height: 16px;
+    border: 0.5px solid var(--border2);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    transition: all .15s ease;
+    background: var(--bg);
+  }
+  .ci.checked .cbox {
+    border-color: var(--border3);
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opts.col1 { grid-template-columns: 1fr; }
+  .obtn {
+    padding: 10px 14px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    font-family: var(--font);
+    cursor: pointer;
+    text-align: left;
+    line-height: 1.55;
+    transition: all .15s ease;
+  }
+  .obtn:hover { border-color: var(--border2); background: var(--bg2); }
+  .obtn.selected { border-color: var(--border3); background: var(--bg2); }
+
+  .iblock { margin-bottom: 1.25rem; }
+  .ilabel { font-size: 13px; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .iscale { display: flex; gap: 6px; }
+  .idot {
+    width: 32px; height: 32px;
+    border: 0.5px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--text2);
+    transition: all .15s ease;
+    background: var(--bg);
+  }
+  .idot:hover { border-color: var(--border2); background: var(--bg2); }
+  .idot.on { border-color: var(--border3); background: var(--text); color: var(--bg); }
+  .scaleends { display: flex; justify-content: space-between; margin-top: 5px; font-size: 11px; color: var(--text3); }
+
+  .navrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 0.5px solid var(--border);
+  }
+  .nbtn {
+    padding: 10px 22px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .nbtn:hover { background: var(--bg2); }
+  .nbtn:disabled { opacity: .3; cursor: default; pointer-events: none; }
+  .nbtn.pri {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .nbtn.pri:hover { opacity: .85; }
+
+  .note {
+    padding: 11px 14px;
+    border: 0.5px solid var(--border);
+    border-left: 2px solid var(--border2);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 1rem 0;
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 1.75rem 0; }
+
+  input[type=text], input[type=email] {
+    width: 100%;
+    padding: 10px 13px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    font-family: var(--font);
+    outline: none;
+    margin-bottom: 10px;
+    transition: border-color .15s ease;
+  }
+  input[type=text]:focus, input[type=email]:focus { border-color: var(--border3); }
+  .field-label { font-size: 12px; color: var(--text2); margin-bottom: 5px; }
+
+  /* Result */
+  .rbars { margin: 1.25rem 0 1.75rem; }
+  .brow { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .blbl { font-size: 12px; color: var(--text2); min-width: 120px; }
+  .btrack { flex: 1; height: 3px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .bfill { height: 100%; border-radius: 3px; background: var(--text2); transition: width 1s ease; width: 0%; }
+  .bscore { font-size: 12px; font-family: var(--mono); color: var(--text2); min-width: 20px; text-align: right; }
+
+  .tcards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 1.5rem 0; }
+  .tcard { padding: 15px 17px; border: 0.5px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); }
+  .tcard.pri { border: 1.5px solid var(--border3); }
+  .ttag { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--text3); margin-bottom: 5px; font-family: var(--mono); }
+  .tname { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .tdesc { font-size: 12px; color: var(--text2); line-height: 1.65; }
+
+  .gap-box {
+    margin: 1.75rem 0;
+    padding: 16px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg2);
+  }
+  .gap-title { font-size: 13px; font-weight: 500; margin-bottom: 10px; }
+  .gap-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: flex-start; }
+  .gdot { width: 4px; height: 4px; border-radius: 50%; background: var(--text3); margin-top: 7px; flex-shrink: 0; }
+  .gtext { font-size: 13px; color: var(--text2); line-height: 1.65; }
+
+  .rqs { margin: 1.75rem 0; }
+  .rqt { font-size: 13px; font-weight: 500; margin-bottom: .9rem; }
+  .rq { font-size: 13px; color: var(--text2); line-height: 1.7; margin-bottom: .5rem; padding-left: .9rem; border-left: 2px solid var(--border); }
+
+  .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.75rem; }
+  .abtn {
+    padding: 10px 20px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .abtn:hover { background: var(--bg2); }
+  .abtn.pri { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .abtn.pri:hover { opacity: .85; }
+
+  /* Admin */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 1rem 0 1.5rem; }
+  .stat-card { background: var(--bg2); border-radius: var(--radius); padding: .9rem 1rem; }
+  .stat-lbl { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+  .stat-num { font-size: 22px; font-weight: 500; }
+  .stat-num.sm { font-size: 14px; margin-top: 4px; }
+
+  .admin-entry {
+    padding: 14px 16px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    background: var(--bg);
+  }
+  .ae-name { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .ae-meta { font-size: 12px; color: var(--text2); font-family: var(--mono); margin-bottom: 5px; }
+  .ae-types { font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .ae-scores { font-size: 11px; color: var(--text3); font-family: var(--mono); margin-top: 4px; }
+
+  .filter-row { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; align-items: center; }
+  .filter-row select {
+    padding: 7px 10px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    font-family: var(--font);
+    outline: none;
+    cursor: pointer;
+  }
+  .filter-row input[type=text] {
+    margin-bottom: 0;
+    width: auto;
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .type-dist { margin: 1rem 0; }
+  .td-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+  .td-lbl { font-size: 12px; color: var(--text2); min-width: 130px; }
+  .td-bar { flex: 1; height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .td-fill { height: 100%; border-radius: 4px; background: var(--text2); }
+  .td-n { font-size: 12px; font-family: var(--mono); color: var(--text3); min-width: 30px; text-align: right; }
+
+  @media (max-width: 520px) {
+    .page { padding: 0 1rem 3rem; }
+    .big-title { font-size: 24px; }
+    .opts { grid-template-columns: 1fr; }
+    .tcards { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .tag-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border2);
+    color: var(--text2);
+    margin-right: 4px;
+    margin-bottom: 3px;
+  }
+  .save-toast {
+    font-size: 12px;
+    color: var(--text2);
+    font-family: var(--mono);
+    padding: 8px 12px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    display: none;
+  }
+
+  /* ── 결과지 상세 스타일 ── */
+  .profile-badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+    color: var(--text3);
+    border: 0.5px solid var(--border2);
+    border-radius: 20px;
+    padding: 3px 10px;
+    margin-bottom: .9rem;
+  }
+  .profile-name {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: .3rem;
+    line-height: 1.2;
+  }
+  .profile-tagline { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 1.5rem; }
+  .profile-body { font-size: 14px; line-height: 1.8; color: var(--text); margin-bottom: 1.5rem; }
+  .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+  @media (max-width: 480px) { .profile-grid { grid-template-columns: 1fr; } }
+  .profile-card { padding: 14px 16px; border: 0.5px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); }
+  .profile-card.full { grid-column: 1/-1; }
+  .profile-card.warn { border-left: 2px solid var(--border2); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+  .profile-card-title { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-family: var(--mono); color: var(--text3); margin-bottom: .6rem; }
+  .profile-card ul { list-style: none; padding: 0; }
+  .profile-card ul li { font-size: 13px; color: var(--text2); line-height: 1.65; padding: 3px 0; display: flex; align-items: flex-start; gap: 7px; }
+  .profile-card ul li::before { content: '—'; color: var(--text3); flex-shrink: 0; margin-top: 1px; }
+  .combo-block { padding: 18px 20px; border: 0.5px solid var(--border); border-radius: var(--radius-lg); background: var(--bg2); }
+  .combo-label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-family: var(--mono); color: var(--text3); margin-bottom: .6rem; }
+  .combo-title { font-family: var(--serif); font-size: 17px; font-weight: 400; margin-bottom: .6rem; line-height: 1.4; }
+  .combo-body { font-size: 13px; color: var(--text2); line-height: 1.75; }
+  .combo-direction { margin-top: 1rem; padding-top: 1rem; border-top: 0.5px solid var(--border); }
+  .combo-direction-title { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-family: var(--mono); color: var(--text3); margin-bottom: .5rem; }
+  .dir-tag { font-size: 12px; padding: 4px 10px; border: 0.5px solid var(--border2); border-radius: 20px; color: var(--text2); display: inline-block; margin: 3px 3px 0 0; }
+  .admin-pw-wrap {
+    padding: 2rem 0;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text3);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- MODE SELECT -->
+  <div id="mode-select" class="screen active">
+    <div class="cover">
+      <p class="eyebrow">Pilates Identity Map</p>
+      <h1 class="big-title">나만의 색 찾기</h1>
+      <p class="sub">나는 어떤 강사인가 — 지금 당신이 무엇에 끌리고, 무엇을 원하는지를 알아가는 과정입니다.</p>
+      <p class="meta-small">총 9파트 · 약 10-15분 소요</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="nbtn pri" onclick="startChecklist()">체크리스트 시작</button>
+      <button class="nbtn" onclick="showAdminLogin()">관리자 보기</button>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div id="checklist-wrap" style="display:none">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" id="pfill"></div></div>
+      <span class="prog-lbl" id="plbl">1/9</span>
+    </div>
+
+    <!-- Part 0: Info -->
+    <div class="part active" id="part-0">
+      <p class="pnum">시작 전</p>
+      <h2 class="ptitle">간단한 정보를 입력해주세요</h2>
+      <p class="pdesc">결과를 저장하고, 유형에 맞는 콘텐츠를 나중에 보내드리기 위한 용도로만 사용됩니다.</p>
+      <div class="qblock">
+        <p class="field-label">이름 (또는 닉네임)</p>
+        <input type="text" id="inp-name" placeholder="예: 김필라">
+        <p class="field-label">이메일</p>
+        <input type="email" id="inp-email" placeholder="예: pilates@example.com">
+        <p class="field-label" style="margin-top:.5rem">경력</p>
+        <div class="opts" id="career-opts" style="margin-top:6px">
+          <button class="obtn" onclick="selectOption(this,'career','1년 미만')">1년 미만</button>
+          <button class="obtn" onclick="selectOption(this,'career','1-3년')">1-3년</button>
+          <button class="obtn" onclick="selectOption(this,'career','3-7년')">3-7년</button>
+          <button class="obtn" onclick="selectOption(this,'career','7년 이상')">7년 이상</button>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <p class="qlabel">지금 강사로서 가장 큰 고민은 무엇인가요?</p>
+        <p class="qsub">가장 가까운 것을 골라주세요. 복수 선택 가능합니다.</p>
+        <div class="checks" id="worry-checks">
+          <div class="ci" onclick="toggleWorry(this,'방향을 못 찾겠다 — 어떤 강사가 되고 싶은지 모르겠다')"><span class="cbox"></span>방향을 못 찾겠다 — 어떤 강사가 되고 싶은지 모르겠다</div>
+          <div class="ci" onclick="toggleWorry(this,'수입이 불안정하다 — 실력은 있는데 돈이 안 된다')"><span class="cbox"></span>수입이 불안정하다 — 실력은 있는데 돈이 안 된다</div>
+          <div class="ci" onclick="toggleWorry(this,'번아웃이 온다 — 잘하고 싶은데 지쳐간다')"><span class="cbox"></span>번아웃이 온다 — 잘하고 싶은데 지쳐간다</div>
+          <div class="ci" onclick="toggleWorry(this,'비교가 된다 — 잘하는 강사들이 너무 많다')"><span class="cbox"></span>비교가 된다 — 잘하는 강사들이 너무 많다</div>
+          <div class="ci" onclick="toggleWorry(this,'전문성이 없는 것 같다 — 나만의 무기가 없다')"><span class="cbox"></span>전문성이 없는 것 같다 — 나만의 무기가 없다</div>
+          <div class="ci" onclick="toggleWorry(this,'공부를 해도 방향이 안 잡힌다 — 뭘 더 배워야 할지 모르겠다')"><span class="cbox"></span>공부를 해도 방향이 안 잡힌다 — 뭘 더 배워야 할지 모르겠다</div>
+          <div class="ci" onclick="toggleWorry(this,'혼자다 — 같이 고민할 사람이 없다')"><span class="cbox"></span>혼자다 — 같이 고민할 사람이 없다</div>
+          <div class="ci" onclick="toggleWorry(this,'레슨 외 수익 구조가 없다 — 몸이 수입인 구조가 불안하다')"><span class="cbox"></span>레슨 외 수익 구조가 없다 — 몸이 수입인 구조가 불안하다</div>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <p class="qlabel" style="font-size:14px">직접 써주셔도 됩니다 <span style="font-size:12px;color:var(--text3)">(선택)</span></p>
+        <textarea id="inp-worry-text" placeholder="지금 가장 마음에 걸리는 것이 있다면 자유롭게 써주세요." style="width:100%;padding:10px 13px;border:0.5px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);font-size:13px;font-family:var(--font);line-height:1.6;resize:vertical;min-height:70px;outline:none;margin-top:4px"></textarea>
+      </div>
+
+      <div class="navrow">
+        <button class="nbtn" disabled>← 이전</button>
+        <button class="nbtn pri" onclick="goNext()">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Part 1 -->
+    <div class="part" id="part-1">
+      <p class="pnum">Part 1</p>
+      <h2 class="ptitle">나는 어떤 사람에게 끌리는가</h2>
+      <p class="pdesc">수업할 때 마음이 가는 회원 유형. 진짜로 끌리는 쪽 기준으로 복수 선택 가능.</p>
+      <div class="qblock">
+        <p class="qlabel">어떤 회원이 앞에 있을 때 수업 준비가 가장 기대되나요?</p>
+        <div class="checks" id="q1">
+          <div class="ci" onclick="toggleCheck(this,'q1','healer')"><span class="cbox"></span>통증이 있는 사람 — 아픈 이유를 같이 찾아가고 싶다</div>
+          <div class="ci" onclick="toggleCheck(this,'q1','healer')"><span class="cbox"></span>움직임이 두려운 사람 — 다시 믿게 해주고 싶다</div>
+          <div class="ci" onclick="toggleCheck(this,'q1','teacher')"><span class="cbox"></span>산전/산후 여성 — 이 시기만의 몸 변화가 흥미롭다</div>
+          <div class="ci" onclick="toggleCheck(this,'q1','teacher')"><span class="cbox"></span>운동 초보 — 처음으로 몸을 알아가는 과정이 좋다</div>
+          <div class="ci" onclick="toggleCheck(this,'q1','analyst')"><span class="cbox"></span>운동 퍼포먼스를 높이고 싶은 사람 — 분석하고 싶다</div>
+          <div class="ci" onclick="toggleCheck(this,'q1','educator')"><span class="cbox"></span>자기 몸을 깊게 이해하고 싶은 사람 — 원리를 같이 파고들고 싶다</div>
+          <div class="ci" onclick="toggleCheck(this,'q1','educator')"><span class="cbox"></span>강사나 움직임 전문가 — 가르치는 사람을 가르치고 싶다</div>
+          <div class="ci" onclick="toggleCheck(this,'q1','strategist')"><span class="cbox"></span>결과가 눈에 보이길 원하는 사람 — 수치로 변화를 확인하고 싶어하는 유형</div>
+          <div class="ci" onclick="toggleCheck(this,'q1','strategist')"><span class="cbox"></span>투자 대비 효과를 중요하게 생각하는 사람 — 가성비 있는 변화를 원하는 유형</div>
+          <div class="ci" onclick="toggleCheck(this,'q1','classicalist')"><span class="cbox"></span>클래식 움직임의 원형을 찾는 사람 — 철학을 공유하고 싶다</div>
+        </div>
+      </div>
+      <div class="qblock">
+        <p class="qlabel">수업 후 "오늘 잘했다"는 느낌이 오는 순간은?</p>
+        <p class="qsub">한 가지만 고르세요.</p>
+        <div class="opts col1" id="q2-opts">
+          <button class="obtn" onclick="selectOption(this,'q2','healer')">통증이나 긴장이 줄어든 게 눈에 보일 때</button>
+          <button class="obtn" onclick="selectOption(this,'q2','teacher')">회원이 처음으로 그 움직임을 "느꼈다"고 할 때</button>
+          <button class="obtn" onclick="selectOption(this,'q2','educator')">왜 그런지 이해했다는 눈빛을 볼 때</button>
+          <button class="obtn" onclick="selectOption(this,'q2','analyst')">내가 예측한 패턴이 맞아떨어질 때</button>
+          <button class="obtn" onclick="selectOption(this,'q2','classicalist')">원형 움직임의 의도가 살아났을 때</button>
+          <button class="obtn" onclick="selectOption(this,'q2','strategist')">회원 수가 늘었거나, 재등록이 됐을 때</button>
+          <button class="obtn" onclick="selectOption(this,'q2','builder')">내 시스템대로 수업이 흘러갔을 때</button>
+        </div>
+      </div>
+      <div class="navrow">
+        <button class="nbtn" onclick="goPrev()">← 이전</button>
+        <button class="nbtn pri" onclick="goNext()">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Part 2 -->
+    <div class="part" id="part-2">
+      <p class="pnum">Part 2</p>
+      <h2 class="ptitle">회원들은 나를 어떻게 기억하는가</h2>
+      <p class="pdesc">듣고 싶은 말이 아니라 실제로 자주 들어온 말 기준으로 체크하세요.</p>
+      <div class="qblock">
+        <p class="qlabel">회원들이 자주 하는 말</p>
+        <div class="checks" id="q3">
+          <div class="ci" onclick="toggleCheck(this,'q3','healer')"><span class="cbox"></span>선생님이랑 있으면 안전하다는 느낌이에요</div>
+          <div class="ci" onclick="toggleCheck(this,'q3','healer')"><span class="cbox"></span>통증이 줄어요 / 몸이 편해요</div>
+          <div class="ci" onclick="toggleCheck(this,'q3','educator')"><span class="cbox"></span>설명이 너무 잘 된다 / 이해가 된다</div>
+          <div class="ci" onclick="toggleCheck(this,'q3','analyst')"><span class="cbox"></span>내 몸 습관을 정확하게 짚어준다 / 디테일하다</div>
+          <div class="ci" onclick="toggleCheck(this,'q3','teacher')"><span class="cbox"></span>몸이 연결되는 느낌 / 달라진 게 느껴진다</div>
+          <div class="ci" onclick="toggleCheck(this,'q3','classicalist')"><span class="cbox"></span>진짜 필라테스를 배우는 것 같다</div>
+          <div class="ci" onclick="toggleCheck(this,'q3','strategist')"><span class="cbox"></span>효율이 좋다 / 짧은 시간에 많이 달라졌다</div>
+          <div class="ci" onclick="toggleCheck(this,'q3','strategist')"><span class="cbox"></span>다른 데보다 확실히 관리가 잘 된다</div>
+          <div class="ci" onclick="toggleCheck(this,'q3','builder')"><span class="cbox"></span>커리큘럼이 체계적이다</div>
+        </div>
+      </div>
+      <div class="navrow">
+        <button class="nbtn" onclick="goPrev()">← 이전</button>
+        <button class="nbtn pri" onclick="goNext()">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Part 3 -->
+    <div class="part" id="part-3">
+      <p class="pnum">Part 3</p>
+      <h2 class="ptitle">나는 무엇에 집착하는가</h2>
+      <p class="pdesc">"봐야 한다"가 아니라 "자꾸 보게 된다"를 기준으로.</p>
+      <div class="qblock">
+        <p class="qlabel">수업 중 내가 가장 먼저, 자주 보게 되는 것</p>
+        <div class="checks" id="q5">
+          <div class="ci" onclick="toggleCheck(this,'q5','healer')"><span class="cbox"></span>호흡 패턴 / 신경계 반응 / 긴장도</div>
+          <div class="ci" onclick="toggleCheck(this,'q5','analyst')"><span class="cbox"></span>보상 패턴 / 움직임 효율성</div>
+          <div class="ci" onclick="toggleCheck(this,'q5','educator')"><span class="cbox"></span>회원이 이해하고 있는지 / 큐잉이 닿고 있는지</div>
+          <div class="ci" onclick="toggleCheck(this,'q5','classicalist')"><span class="cbox"></span>움직임의 원형 / 흐름과 리듬 / 전체성</div>
+          <div class="ci" onclick="toggleCheck(this,'q5','teacher')"><span class="cbox"></span>감각적 연결 / 회원이 몸 안을 느끼는지</div>
+          <div class="ci" onclick="toggleCheck(this,'q5','strategist')"><span class="cbox"></span>목표 달성 여부 / 이 수업이 재등록으로 이어질지</div>
+          <div class="ci" onclick="toggleCheck(this,'q5','strategist')"><span class="cbox"></span>수업 시간 대비 효율 / 단가 대비 만족도</div>
+          <div class="ci" onclick="toggleCheck(this,'q5','builder')"><span class="cbox"></span>프로그래밍 / 시스템이 제대로 흘러가는지</div>
+        </div>
+      </div>
+      <div class="qblock">
+        <p class="qlabel">"이건 꼭 잡고 넘어가야 해" — 강도 측정</p>
+        <p class="qsub">1 = 그냥 넘어간다 / 5 = 무조건 잡는다</p>
+        <div class="iblock" id="int-alignment">
+          <p class="ilabel">골반/척추 정렬이 흐트러졌을 때</p>
+          <div class="iscale">
+            <div class="idot" onclick="setInt('int-alignment',1,'analyst')">1</div>
+            <div class="idot" onclick="setInt('int-alignment',2,'analyst')">2</div>
+            <div class="idot" onclick="setInt('int-alignment',3,'analyst')">3</div>
+            <div class="idot" onclick="setInt('int-alignment',4,'analyst')">4</div>
+            <div class="idot" onclick="setInt('int-alignment',5,'analyst')">5</div>
+          </div>
+          <div class="scaleends"><span>그냥 넘어간다</span><span>무조건 잡는다</span></div>
+        </div>
+        <div class="iblock" id="int-breath">
+          <p class="ilabel">회원이 호흡을 멈추거나 역호흡할 때</p>
+          <div class="iscale">
+            <div class="idot" onclick="setInt('int-breath',1,'healer')">1</div>
+            <div class="idot" onclick="setInt('int-breath',2,'healer')">2</div>
+            <div class="idot" onclick="setInt('int-breath',3,'healer')">3</div>
+            <div class="idot" onclick="setInt('int-breath',4,'healer')">4</div>
+            <div class="idot" onclick="setInt('int-breath',5,'healer')">5</div>
+          </div>
+          <div class="scaleends"><span>그냥 넘어간다</span><span>무조건 잡는다</span></div>
+        </div>
+        <div class="iblock" id="int-flow">
+          <p class="ilabel">움직임의 흐름이 끊기거나 기계적이 될 때</p>
+          <div class="iscale">
+            <div class="idot" onclick="setInt('int-flow',1,'classicalist')">1</div>
+            <div class="idot" onclick="setInt('int-flow',2,'classicalist')">2</div>
+            <div class="idot" onclick="setInt('int-flow',3,'classicalist')">3</div>
+            <div class="idot" onclick="setInt('int-flow',4,'classicalist')">4</div>
+            <div class="idot" onclick="setInt('int-flow',5,'classicalist')">5</div>
+          </div>
+          <div class="scaleends"><span>그냥 넘어간다</span><span>무조건 잡는다</span></div>
+        </div>
+        <div class="iblock" id="int-revenue">
+          <p class="ilabel">수업 단가나 수익 구조가 원하는 수준이 아닐 때</p>
+          <div class="iscale">
+            <div class="idot" onclick="setInt('int-revenue',1,'strategist')">1</div>
+            <div class="idot" onclick="setInt('int-revenue',2,'strategist')">2</div>
+            <div class="idot" onclick="setInt('int-revenue',3,'strategist')">3</div>
+            <div class="idot" onclick="setInt('int-revenue',4,'strategist')">4</div>
+            <div class="idot" onclick="setInt('int-revenue',5,'strategist')">5</div>
+          </div>
+          <div class="scaleends"><span>그냥 넘어간다</span><span>바꿔야 직성이 풀린다</span></div>
+        </div>
+      </div>
+      <div class="navrow">
+        <button class="nbtn" onclick="goPrev()">← 이전</button>
+        <button class="nbtn pri" onclick="goNext()">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Part 4 -->
+    <div class="part" id="part-4">
+      <p class="pnum">Part 4</p>
+      <h2 class="ptitle">나는 어떤 에너지로 움직이는가</h2>
+      <p class="pdesc">에너지가 생기는 쪽과 소모되는 쪽을 솔직하게 봐주세요.</p>
+      <div class="qblock">
+        <p class="qlabel">어떤 상황이 가장 에너지를 주나요?</p>
+        <p class="qsub">한 가지만 고르세요.</p>
+        <div class="opts col1" id="q6-opts">
+          <button class="obtn" onclick="selectOption(this,'q6','healer')">만성 통증 회원이 처음으로 "안 아파요"라고 했을 때</button>
+          <button class="obtn" onclick="selectOption(this,'q6','educator')">강사 세미나에서 내가 설명한 개념을 누군가가 완전히 이해했을 때</button>
+          <button class="obtn" onclick="selectOption(this,'q6','analyst')">복잡한 보상 패턴의 원인을 찾아냈을 때</button>
+          <button class="obtn" onclick="selectOption(this,'q6','classicalist')">클래식 시퀀스가 흐름대로 완벽하게 살아났을 때</button>
+          <button class="obtn" onclick="selectOption(this,'q6','teacher')">오래된 회원이 "이제는 내 몸을 알 것 같아요"라고 할 때</button>
+          <button class="obtn" onclick="selectOption(this,'q6','strategist')">이달 수입이 목표치를 넘었을 때 / 대기자가 생겼을 때</button>
+          <button class="obtn" onclick="selectOption(this,'q6','builder')">내가 만든 시스템이 내 없이도 잘 돌아갈 때</button>
+        </div>
+      </div>
+      <div class="qblock">
+        <p class="qlabel">반대로, 어떤 상황이 가장 에너지를 소모시키나요?</p>
+        <p class="qsub">솔직하게 한 가지 고르세요.</p>
+        <div class="opts col1" id="q7-opts">
+          <button class="obtn" onclick="selectOption(this,'q7','x')">회원의 감정적 무게를 내가 다 떠안아야 할 것 같을 때</button>
+          <button class="obtn" onclick="selectOption(this,'q7','x')">왜인지 설명도 못 하고 그냥 "이렇게 해요"라고만 해야 할 때</button>
+          <button class="obtn" onclick="selectOption(this,'q7','x')">패턴을 못 찾겠는데 수업을 그냥 진행해야 할 때</button>
+          <button class="obtn" onclick="selectOption(this,'q7','x')">수업이 질보다 숫자 채우기처럼 느껴질 때</button>
+          <button class="obtn" onclick="selectOption(this,'q7','x')">아무리 잘해도 수입이 늘지 않을 때 / 실력이 돈으로 안 연결될 때</button>
+          <button class="obtn" onclick="selectOption(this,'q7','x')">아무 시스템 없이 그때그때 즉흥으로만 수업할 때</button>
+        </div>
+      </div>
+      <div class="note">에너지가 소모되는 상황은 때로 "약한 부분"이 아니라 "내 방향이 아닌 곳"을 알려주는 신호입니다.</div>
+      <div class="navrow">
+        <button class="nbtn" onclick="goPrev()">← 이전</button>
+        <button class="nbtn pri" onclick="goNext()">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Part 5 -->
+    <div class="part" id="part-5">
+      <p class="pnum">Part 5</p>
+      <h2 class="ptitle">돈과 방향 — 솔직한 질문들</h2>
+      <p class="pdesc">필라테스를 하는 이유 중 돈은 현실적인 부분입니다. 솔직하게 봐야 방향이 선명해집니다.</p>
+      <div class="qblock">
+        <p class="qlabel">지금 필라테스를 계속하는 가장 현실적인 이유는?</p>
+        <p class="qsub">복수 선택 가능.</p>
+        <div class="checks" id="q8">
+          <div class="ci" onclick="toggleCheck(this,'q8','strategist')"><span class="cbox"></span>이게 지금 내 주 수입원이고, 잘 벌고 싶어서</div>
+          <div class="ci" onclick="toggleCheck(this,'q8','strategist')"><span class="cbox"></span>필라테스 시장이 성장 중이고, 지금이 투자할 타이밍이라서</div>
+          <div class="ci" onclick="toggleCheck(this,'q8','healer')"><span class="cbox"></span>이 일이 사람에게 진짜 도움이 된다는 걸 느껴서</div>
+          <div class="ci" onclick="toggleCheck(this,'q8','educator')"><span class="cbox"></span>가르치는 것 자체가 좋아서 / 이해의 순간이 아름다워서</div>
+          <div class="ci" onclick="toggleCheck(this,'q8','analyst')"><span class="cbox"></span>몸을 분석하고 이해하는 지적 탐구가 좋아서</div>
+          <div class="ci" onclick="toggleCheck(this,'q8','classicalist')"><span class="cbox"></span>움직임 자체의 아름다움과 철학이 좋아서</div>
+          <div class="ci" onclick="toggleCheck(this,'q8','teacher')"><span class="cbox"></span>회원과의 신뢰로 연결되는 관계가 좋아서</div>
+          <div class="ci" onclick="toggleCheck(this,'q8','builder')"><span class="cbox"></span>내가 만든 것이 세상에 남는 것이 좋아서</div>
+        </div>
+      </div>
+      <div class="qblock">
+        <p class="qlabel">수익에 대해 솔직하게 — 지금 나의 상태는?</p>
+        <p class="qsub">한 가지 고르세요.</p>
+        <div class="opts col1" id="q9-opts">
+          <button class="obtn" onclick="selectOption(this,'q9','s_money_first')">솔직히 돈이 먼저다 — 실력은 그 다음</button>
+          <button class="obtn" onclick="selectOption(this,'q9','s_both')">돈도 중요하고 실력도 중요하다 — 둘 다 잡고 싶다</button>
+          <button class="obtn" onclick="selectOption(this,'q9','s_skill_first')">실력이 쌓이면 돈은 따라온다고 믿는다</button>
+          <button class="obtn" onclick="selectOption(this,'q9','s_anxiety')">돈이 안 되면 계속할 수 있을지 모르겠다 — 불안하다</button>
+          <button class="obtn" onclick="selectOption(this,'q9','s_separate')">돈은 별개다 — 이 일은 다른 이유로 한다</button>
+        </div>
+      </div>
+      <div class="qblock">
+        <p class="qlabel">지금 "무기를 장착"하려는 이유는?</p>
+        <p class="qsub">클래식 공부, 재활 접근, 자격증 추가 등 전문화를 시도하는 이유.</p>
+        <div class="opts col1" id="q10-opts">
+          <button class="obtn" onclick="selectOption(this,'q10','w_market')">경쟁이 심해졌으니까 — 차별화 없이는 살아남기 어려워서</button>
+          <button class="obtn" onclick="selectOption(this,'q10','w_premium')">단가를 올리고 싶어서 — 고급 포지셔닝이 필요해서</button>
+          <button class="obtn" onclick="selectOption(this,'q10','w_philosophy')">철학적으로 공명해서 — 그냥 그게 맞는 것 같아서</button>
+          <button class="obtn" onclick="selectOption(this,'q10','w_depth')">더 깊어지고 싶어서 — 지금 수준이 부족하다 느껴서</button>
+          <button class="obtn" onclick="selectOption(this,'q10','w_fear')">안 하면 뒤처질 것 같아서 — 불안해서</button>
+        </div>
+      </div>
+      <div class="navrow">
+        <button class="nbtn" onclick="goPrev()">← 이전</button>
+        <button class="nbtn pri" onclick="goNext()">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Part 6 -->
+    <div class="part" id="part-6">
+      <p class="pnum">Part 6</p>
+      <h2 class="ptitle">나는 어떤 인정을 원하는가</h2>
+      <p class="pdesc">어떤 인정이 진짜 기쁜지 솔직하게 보세요.</p>
+      <div class="qblock">
+        <p class="qlabel">받았을 때 가장 오래 기억에 남는 인정은?</p>
+        <p class="qsub">최대 3가지를 고르세요.</p>
+        <div class="checks" id="q11">
+          <div class="ci" onclick="toggleCheck(this,'q11','teacher')"><span class="cbox"></span>회원이 울면서 "선생님 덕분에 몸이 돌아왔어요"</div>
+          <div class="ci" onclick="toggleCheck(this,'q11','educator')"><span class="cbox"></span>다른 강사가 "그 개념 선생님한테 처음 배웠어요"</div>
+          <div class="ci" onclick="toggleCheck(this,'q11','analyst')"><span class="cbox"></span>"어떻게 그걸 보셨어요? 다른 곳에서 못 찾은 거였는데"</div>
+          <div class="ci" onclick="toggleCheck(this,'q11','classicalist')"><span class="cbox"></span>"진짜 필라테스가 뭔지 처음 알았어요"</div>
+          <div class="ci" onclick="toggleCheck(this,'q11','strategist')"><span class="cbox"></span>수업이 꽉 차고 대기자가 생기는 것 / 단가를 올려도 떠나지 않는 것</div>
+          <div class="ci" onclick="toggleCheck(this,'q11','strategist')"><span class="cbox"></span>내 수업 방식이 수익 모델로 작동하는 것</div>
+          <div class="ci" onclick="toggleCheck(this,'q11','builder')"><span class="cbox"></span>내 시스템/커리큘럼을 배우겠다고 찾아오는 사람</div>
+          <div class="ci" onclick="toggleCheck(this,'q11','healer')"><span class="cbox"></span>병원에서 해결 못한 걸 내 수업 후 해결됐다고 할 때</div>
+        </div>
+      </div>
+      <div class="navrow">
+        <button class="nbtn" onclick="goPrev()">← 이전</button>
+        <button class="nbtn pri" onclick="goNext()">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Part 7 -->
+    <div class="part" id="part-7">
+      <p class="pnum">Part 7</p>
+      <h2 class="ptitle">현재 vs 원하는 — 갭을 보는 질문</h2>
+      <p class="pdesc">지금 실제로 하고 있는 것과, 진짜 하고 싶은 것 사이의 거리를 봅니다.</p>
+      <div class="qblock">
+        <p class="qlabel">지금 내가 주로 하고 있는 수업 방식은?</p>
+        <div class="opts col1" id="q12-opts">
+          <button class="obtn" onclick="selectOption(this,'q12','c_healer')">통증/재활 중심</button>
+          <button class="obtn" onclick="selectOption(this,'q12','c_educator')">설명/원리 중심</button>
+          <button class="obtn" onclick="selectOption(this,'q12','c_analyst')">분석/패턴 수정 중심</button>
+          <button class="obtn" onclick="selectOption(this,'q12','c_classicalist')">클래식 시스템 중심</button>
+          <button class="obtn" onclick="selectOption(this,'q12','c_teacher')">관계/신뢰 중심</button>
+          <button class="obtn" onclick="selectOption(this,'q12','c_strategist')">결과/효율/수익 중심</button>
+          <button class="obtn" onclick="selectOption(this,'q12','c_mixed')">잘 모르겠다 — 그때그때 다르다</button>
+        </div>
+      </div>
+      <div class="qblock">
+        <p class="qlabel">진짜 하고 싶은 방향은?</p>
+        <div class="opts col1" id="q13-opts">
+          <button class="obtn" onclick="selectOption(this,'q13','w_healer')">통증/신경계 전문으로 깊어지고 싶다</button>
+          <button class="obtn" onclick="selectOption(this,'q13','w_educator')">강사 교육이나 교육 콘텐츠를 만들고 싶다</button>
+          <button class="obtn" onclick="selectOption(this,'q13','w_analyst')">움직임 분석/평가 기반 티칭을 깊이 하고 싶다</button>
+          <button class="obtn" onclick="selectOption(this,'q13','w_classicalist')">클래식 필라테스 철학을 깊이 파고들고 싶다</button>
+          <button class="obtn" onclick="selectOption(this,'q13','w_teacher')">소수의 회원과 장기적으로 깊이 있게 일하고 싶다</button>
+          <button class="obtn" onclick="selectOption(this,'q13','w_strategist')">프리미엄 포지셔닝으로 고수익 구조를 만들고 싶다</button>
+          <button class="obtn" onclick="selectOption(this,'q13','w_builder')">시스템을 만들고 내 브랜드를 키우고 싶다</button>
+        </div>
+      </div>
+      <div class="qblock">
+        <p class="qlabel">지금 가장 두려운 것은?</p>
+        <p class="qsub">두려움도 방향의 신호입니다.</p>
+        <div class="opts col1" id="q14-opts">
+          <button class="obtn" onclick="selectOption(this,'q14','f_compare')">나보다 잘 하는 강사들과 비교될 것이 두렵다</button>
+          <button class="obtn" onclick="selectOption(this,'q14','f_money')">실력을 쌓아도 돈이 안 될까봐 두렵다</button>
+          <button class="obtn" onclick="selectOption(this,'q14','f_niche')">특정 방향을 택하면 나머지를 잃을 것 같아 두렵다</button>
+          <button class="obtn" onclick="selectOption(this,'q14','f_burnout')">이 길을 오래 못 할 것 같다</button>
+          <button class="obtn" onclick="selectOption(this,'q14','f_color')">나만의 색이 없는 것 같아서 두렵다</button>
+          <button class="obtn" onclick="selectOption(this,'q14','f_market')">시장이 포화되어 자리가 없을 것 같아 두렵다</button>
+        </div>
+      </div>
+      <div class="navrow">
+        <button class="nbtn" onclick="goPrev()">← 이전</button>
+        <button class="nbtn pri" onclick="goNext()">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Part 8 -->
+    <div class="part" id="part-8">
+      <p class="pnum">Part 8</p>
+      <h2 class="ptitle">10년 뒤의 하루를 상상해보세요</h2>
+      <p class="pdesc">목표가 아니라 — 아침에 눈을 떴을 때 "오늘도 이 일을 한다"는 게 기쁜 삶.</p>
+      <div class="qblock">
+        <p class="qlabel">10년 뒤 이상적인 하루의 모습은?</p>
+        <p class="qsub">한 가지만 고르세요.</p>
+        <div class="opts col1" id="q15-opts">
+          <button class="obtn" onclick="selectOption(this,'q15','healer')">소수의 복잡한 케이스를 깊이 다루는 하루 — 레슨 수는 적어도 밀도가 높다</button>
+          <button class="obtn" onclick="selectOption(this,'q15','educator')">오전에 강사 교육, 오후에 콘텐츠 작업 — 교육에 더 시간을 쓴다</button>
+          <button class="obtn" onclick="selectOption(this,'q15','analyst')">케이스 분석, 연구, 소수 정예 레슨 — 생각하는 시간이 충분한 하루</button>
+          <button class="obtn" onclick="selectOption(this,'q15','classicalist')">클래식 방식의 수업 — 내 공간에서, 내 철학대로</button>
+          <button class="obtn" onclick="selectOption(this,'q15','teacher')">오래된 회원들과 함께하는 하루 — 성장을 같이 봐온 사람들이 있는 공간</button>
+          <button class="obtn" onclick="selectOption(this,'q15','strategist')">하루 레슨은 줄이고, 고단가 소수 + 패시브 인컴이 함께 돌아가는 구조</button>
+          <button class="obtn" onclick="selectOption(this,'q15','builder')">내가 없어도 돌아가는 시스템 — 내 에너지 없이도 움직이는 구조</button>
+        </div>
+      </div>
+      <div class="qblock">
+        <p class="qlabel">마지막: 나는 왜 필라테스를 하는가?</p>
+        <p class="qsub">처음에 끌렸던 이유, 지금 남아있는 이유. 복수 선택 가능.</p>
+        <div class="checks" id="q16">
+          <div class="ci" onclick="toggleCheck(this,'q16','healer')"><span class="cbox"></span>사람의 아픔을 덜어주는 것이 좋아서</div>
+          <div class="ci" onclick="toggleCheck(this,'q16','educator')"><span class="cbox"></span>가르치는 것 자체가 좋아서</div>
+          <div class="ci" onclick="toggleCheck(this,'q16','analyst')"><span class="cbox"></span>몸을 분석하고 이해하는 지적 탐구가 좋아서</div>
+          <div class="ci" onclick="toggleCheck(this,'q16','classicalist')"><span class="cbox"></span>움직임 자체의 아름다움과 철학이 좋아서</div>
+          <div class="ci" onclick="toggleCheck(this,'q16','teacher')"><span class="cbox"></span>사람과 신뢰로 연결되는 관계가 좋아서</div>
+          <div class="ci" onclick="toggleCheck(this,'q16','strategist')"><span class="cbox"></span>성장하는 시장에서 좋은 포지션을 잡고 싶어서</div>
+          <div class="ci" onclick="toggleCheck(this,'q16','strategist')"><span class="cbox"></span>이 일로 경제적 자유를 만들고 싶어서</div>
+          <div class="ci" onclick="toggleCheck(this,'q16','builder')"><span class="cbox"></span>내가 만든 것이 세상에 남는 것이 좋아서</div>
+        </div>
+      </div>
+      <div class="navrow">
+        <button class="nbtn" onclick="goPrev()">← 이전</button>
+        <button class="nbtn pri" onclick="showResult()">결과 보기 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-screen" class="screen">
+    <!-- 헤더 -->
+    <div style="padding:2.5rem 0 1.5rem;border-bottom:0.5px solid var(--border);margin-bottom:1.75rem">
+      <p class="eyebrow">Your Pilates Identity</p>
+      <h2 class="big-title" id="r-title" style="font-family:var(--serif)">당신의 색은...</h2>
+      <p class="sub" id="r-sub"></p>
+    </div>
+
+    <!-- 점수 바 -->
+    <p style="font-size:12px;font-family:var(--mono);color:var(--text3);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.1em">성향 분포</p>
+    <div id="r-bars"></div>
+
+    <hr class="divider">
+
+    <!-- 주요 성향 상세 -->
+    <div id="r-primary-profile"></div>
+
+    <hr class="divider">
+
+    <!-- 보완 성향 상세 -->
+    <div id="r-secondary-profile"></div>
+
+    <hr class="divider">
+
+    <!-- 조합 분석 -->
+    <div id="r-combo"></div>
+
+    <hr class="divider">
+
+    <!-- 심리적 갭 분석 -->
+    <div class="gap-box" id="r-gap"></div>
+
+    <hr class="divider">
+
+    <!-- 성찰 질문 -->
+    <div class="rqs" id="r-qs"></div>
+
+    <div class="save-toast" id="save-toast"></div>
+    <div class="action-row">
+      <button class="abtn pri" onclick="downloadMyResult()">내 결과 저장 (텍스트)</button>
+      <button class="abtn" onclick="restartChecklist()">처음부터 다시</button>
+      <button class="abtn" onclick="showScreen('mode-select')">홈으로</button>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN -->
+  <div id="admin-login" class="screen">
+    <div style="padding:2.5rem 0 1.5rem;border-bottom:0.5px solid var(--border);margin-bottom:1.75rem">
+      <p class="eyebrow">관리자</p>
+      <h2 class="big-title" style="font-family:var(--serif)">관리자 로그인</h2>
+    </div>
+    <div class="admin-pw-wrap">
+      <p class="field-label">관리자 비밀번호</p>
+      <input type="text" id="admin-pw-input" placeholder="비밀번호 입력" style="max-width:300px" onkeydown="if(event.key==='Enter')checkAdminPw()">
+      <div style="margin-top:.5rem;display:flex;gap:8px">
+        <button class="nbtn pri" onclick="checkAdminPw()">확인</button>
+        <button class="nbtn" onclick="showScreen('mode-select')">취소</button>
+      </div>
+      <p style="font-size:12px;color:var(--text3);margin-top:1rem">기본 비밀번호: <code>pilates2024</code> (코드에서 변경 가능)</p>
+      <p id="pw-error" style="font-size:12px;color:#c0392b;margin-top:.5rem;display:none">비밀번호가 맞지 않습니다.</p>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="admin-screen" class="screen">
+    <div style="padding:2rem 0 1.5rem;border-bottom:0.5px solid var(--border);margin-bottom:1.5rem">
+      <p class="eyebrow">관리자 대시보드</p>
+      <h2 class="big-title" style="font-family:var(--serif)">응답 현황</h2>
+      <p class="sub">체크리스트를 완료한 강사들의 결과를 확인하세요.</p>
+    </div>
+    <div class="stat-grid" id="admin-stats"></div>
+    <hr class="divider">
+    <p style="font-size:13px;font-weight:500;margin-bottom:.75rem">유형 분포</p>
+    <div class="type-dist" id="type-dist"></div>
+    <hr class="divider">
+    <div class="filter-row">
+      <input type="text" id="search-input" placeholder="이름 또는 이메일 검색" oninput="renderAdminList()">
+      <select id="type-filter" onchange="renderAdminList()">
+        <option value="">전체 유형</option>
+        <option value="healer">Healer</option>
+        <option value="educator">Educator</option>
+        <option value="analyst">Analyst</option>
+        <option value="classicalist">Classicalist</option>
+        <option value="teacher">Teacher</option>
+        <option value="strategist">Strategist</option>
+        <option value="builder">Builder</option>
+      </select>
+      <select id="career-filter" onchange="renderAdminList()">
+        <option value="">전체 경력</option>
+        <option value="1년 미만">1년 미만</option>
+        <option value="1-3년">1-3년</option>
+        <option value="3-7년">3-7년</option>
+        <option value="7년 이상">7년 이상</option>
+      </select>
+    </div>
+    <div id="admin-list"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:1.5rem">
+      <button class="nbtn pri" onclick="downloadCSV()">CSV 다운로드</button>
+      <button class="nbtn" onclick="showScreen('mode-select')">← 홈으로</button>
+      <button class="nbtn" style="color:#c0392b;border-color:#e0b0b0" onclick="clearAllData()">전체 데이터 삭제</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const ADMIN_PW = 'pilates2024';
+const STORAGE_KEY = 'pim_v2_responses';
+
+const scores = {healer:0,educator:0,analyst:0,classicalist:0,teacher:0,strategist:0,builder:0};
+let meta = {name:'',email:'',career:''};
+let extra = {moneyStance:null,weaponReason:null,fear:null,currentStyle:null,wantedStyle:null};
+let worries = [];
+let curPart = 0;
+const TOTAL_PARTS = 9;
+
+function toggleWorry(el, text) {
+  el.classList.toggle('checked');
+  const box = el.querySelector('.cbox');
+  if (el.classList.contains('checked')) {
+    box.textContent = '✓';
+    if (!worries.includes(text)) worries.push(text);
+  } else {
+    box.textContent = '';
+    worries = worries.filter(w => w !== text);
+  }
+}
+
+const typeInfo = {
+  healer: {
+    name: 'The Healer',
+    desc: '회복과 안전감을 만드는 강사',
+    body: `사람의 몸만 보는 것이 아니라, 그 사람의 긴장과 두려움까지 읽는 강사입니다.\n회원들은 당신에게서 안정감, 신뢰, 회복되는 느낌을 경험합니다.\n통증 뒤에 있는 패턴과 감정, 신경계의 상태까지 함께 보는 것이 자연스럽습니다.`,
+    traits: ['통증 회원에게 끌린다', '몸보다 마음 회복에 관심이 많다', '안전한 움직임을 중요하게 생각한다', '신경계 / 호흡 / 보상 패턴에 관심이 많다', '회원이 편안함을 느끼는 걸 중요하게 생각한다'],
+    directions: ['재활 기반 필라테스', '만성통증 접근', '산전 / 산후', '프라이빗 티칭', '중년 회원 전문', '신경계 기반 움직임'],
+    growth: ['촉각 큐잉 심화', '통증 신경과학 교육', '신경계 접근 방법론', '회원과의 경계 설정', '체력 의존 구조 줄이기'],
+    caution: ['감정 소모 — 회원의 아픔을 대신 짊어지는 것', '과도한 책임감 — "다 고쳐줘야 한다"는 압박', '번아웃 — 돌봄 노동의 지속 가능성'],
+    complement: '당신의 Healer 성향은 수익 구조와 체력이 뒷받침되지 않으면 오래 지속하기 어렵습니다. "잘 돌봐주는 것"만큼 "오래 돌볼 수 있는 구조"가 필요합니다.'
+  },
+  educator: {
+    name: 'The Educator',
+    desc: '움직임을 이해시키는 강사',
+    body: `단순히 운동을 시키는 사람이 아니라, 사람들이 움직임을 이해하도록 돕는 강사입니다.\n회원보다 강사들이 당신에게 더 끌릴 수도 있습니다.\n설명이 작동하는 순간, 개념이 닿는 순간에서 가장 살아납니다.`,
+    traits: ['설명하는 걸 좋아한다', '원리를 파고드는 걸 좋아한다', '"왜?"를 중요하게 생각한다', '세미나 / 워크숍을 좋아한다', '강사 교육 콘텐츠에 관심이 많다', '체계를 만들고 싶다'],
+    directions: ['강사 교육 & 멘토링', '워크숍 & 세미나', '큐잉 교육', '교육 콘텐츠 제작', '온라인 클래스', '교육 커리큘럼 설계'],
+    growth: ['전달력 향상 — 쉽게 설명하는 능력', '교육 구조화 — 흐름과 위계 설계', '언어화 능력 — 감각을 말로 만드는 것', '브랜드 철학 만들기', '교육 비즈니스 모델 설계'],
+    caution: ['완벽주의 — 완성되기 전에 보여주지 못하는 것', '지나친 분석 — 설명이 너무 복잡해지는 것', '현장 감각 소홀 — 이론이 몸을 앞서는 것'],
+    complement: 'Educator 성향이 강할수록 "회원용 언어"와 "강사용 언어"를 구분하는 것이 중요합니다. 회원에게는 더 단순하고 감각적인 큐잉이 필요할 수 있어요.'
+  },
+  analyst: {
+    name: 'The Analyst',
+    desc: '몸의 언어를 읽는 강사',
+    body: `몸의 언어를 읽는 강사입니다.\n남들이 그냥 지나치는 움직임 안에서 패턴과 원인을 발견합니다.\n자세보다 패턴이 먼저 보이고, 보상 움직임의 이유를 찾는 과정 자체가 흥미롭습니다.`,
+    traits: ['몸을 보면 분석하게 된다', '자세보다 패턴이 먼저 보인다', 'Biomechanics에 관심이 많다', '보상 움직임이 눈에 들어온다', '움직임 효율을 중요하게 생각한다'],
+    directions: ['움직임 분석 & 평가 기반 티칭', '스포츠 컨디셔닝', '재활 접근', '퍼포먼스 트레이닝', '기능적 움직임 교육'],
+    growth: ['평가 시스템 구축', '움직임 연결성 — 전체 패턴 보기', '회원에게 쉽게 설명하는 능력', '감각적 티칭 — 분석을 경험으로 전달하기'],
+    caution: ['지나친 분석 — 회원보다 본인이 더 복잡해지는 것', '감성적 연결 부족 — 수치와 패턴 뒤에 사람이 있다는 것', '수업이 평가 위주로만 흘러가는 것'],
+    complement: '분석 결과가 회원에게 닿고 있는지 확인하는 것이 중요합니다. 내가 본 것을 회원이 느낄 수 있도록 감각적으로 번역하는 연습이 필요해요.'
+  },
+  classicalist: {
+    name: 'The Classicalist',
+    desc: '철학과 원형을 지키는 강사',
+    body: `단순한 운동이 아니라, 움직임의 철학과 본질을 전달하는 강사입니다.\n조셉 필라테스가 의도한 것이 무엇인지가 중요하고, 그 원형 안에서 수업의 흐름과 전체성을 지키려 합니다.\n필라테스의 역사와 시스템에 대한 깊은 존중이 있습니다.`,
+    traits: ['클래식 필라테스에 끌린다', '순서와 시스템을 중요하게 생각한다', '원형 movement에 관심이 많다', '흐름과 철학을 중요하게 여긴다', '기구 디테일에 민감하다'],
+    directions: ['클래식 전문 스튜디오', '마스터 트레이닝', '시스템 교육', '필라테스 역사 연구', '정통 movement 교육'],
+    growth: ['시스템 이해 심화', '현대적 적용 능력 — 다양한 body type에 적용', '다른 접근과의 대화 능력', '철학 언어화 — 철학을 현대 언어로 번역하기'],
+    caution: ['정답에 집착하는 것 — 하나의 방법만 옳다고 보는 태도', '유연성 부족 — 다른 접근을 배척하는 태도', '클래식 순수주의가 회원보다 앞서는 것'],
+    complement: '클래식의 깊이는 강점이지만, "다른 방향과 대화하는 능력"이 함께 있을 때 더 큰 영향력을 가질 수 있습니다. 원형을 지키면서 현대를 품는 것이 핵심입니다.'
+  },
+  teacher: {
+    name: 'The Teacher',
+    desc: '현장에서 빛나는 강사',
+    body: `현장에서 가장 빛나는 강사입니다.\n사람과 사람 사이의 연결 속에서 진짜 강점을 발휘합니다.\n회원 몸이 변하는 것을 옆에서 보는 것, 관계와 신뢰가 이 일의 핵심입니다.`,
+    traits: ['회원을 직접 케어하는 게 좋다', '현장에서 티칭할 때 가장 살아난다', '회원 몸이 변하는 걸 보면 행복하다', '관계와 신뢰를 중요하게 생각한다', '몸을 직접 보고 움직임을 잡아주는 걸 좋아한다'],
+    directions: ['프라이빗 레슨', '장기 회원 관리', '회원 밀착형 티칭', '커뮤니티 기반 수업', '오프라인 중심 티칭'],
+    growth: ['회원 유지 시스템 — 관계에서 구조로', '체력 관리 — 오래 지속할 수 있는 몸 만들기', '수익 구조 다양화 — 레슨 외 수입 구조', '감정 에너지 관리'],
+    caution: ['몸 쓰는 구조에만 의존하는 것 — 체력이 곧 수입인 구조', '번아웃 — 헌신이 자기희생으로 이어지는 것', '관계에 의존한 회원 유지 — 시스템 없이 개인 관계로만 유지'],
+    complement: '지금의 현장 감각은 소중한 자산입니다. 그러나 "내가 없으면 안 된다"는 구조가 되면 오래 지속하기 어렵습니다. 체력과 수익 구조에 의식적인 투자가 필요합니다.'
+  },
+  strategist: {
+    name: 'The Strategist',
+    desc: '시장을 설계하는 강사',
+    body: `실력과 수익을 동시에 봅니다.\n필라테스를 잘 하면서, 그것이 비즈니스로 작동하는 구조를 원합니다.\n시장을 읽고, 포지셔닝을 고민하고, 레슨 외 수익 구조를 만들려는 사람입니다.`,
+    traits: ['수익 구조에 관심이 많다', '포지셔닝과 차별화를 고민한다', '재등록률과 단가에 민감하다', '나만의 전문성으로 프리미엄 포지션을 원한다', '시장 흐름을 읽고 움직이는 편이다'],
+    directions: ['프리미엄 프라이빗 레슨', '고단가 소수 정예 운영', '온라인 콘텐츠 수익화', '전문 분야 강사로 포지셔닝', '강사 대상 비즈니스 교육'],
+    growth: ['포지셔닝 전략 — 내가 누구를 위한 강사인지 명확히 하기', '커뮤니케이션 — 실력을 언어로 만드는 능력', '패시브 인컴 설계 — 레슨 외 수익 구조', '브랜드 구축 — 실력이 보이는 콘텐츠 만들기'],
+    caution: ['철학 없는 전문화 — 시장만 보고 방향을 정하면 금방 흔들림', '단기 수익에만 집중하는 것', '포지셔닝이 실력을 앞서는 것 — 실체가 뒷받침되어야 함'],
+    complement: '"무엇으로 돈을 벌 것인가"와 "무엇으로 오래 할 것인가"가 겹치는 지점을 찾는 것이 핵심입니다. 시장 대응과 철학적 방향이 일치할 때 지속 가능한 비즈니스가 됩니다.'
+  },
+  builder: {
+    name: 'The Builder',
+    desc: '시스템과 구조를 만드는 강사',
+    body: `강사이면서 동시에 "구조를 만드는 사람"입니다.\n단순 레슨보다 시스템, 확장성, 장기 구조를 봅니다.\n내가 없어도 돌아가는 것을 만들고 싶은 욕구가 있습니다.`,
+    traits: ['시스템 만드는 걸 좋아한다', '나 없이도 돌아가는 구조를 만들고 싶다', '패시브 인컴에 관심이 많다', '브랜드를 키우고 싶다', '영향력에 끌린다'],
+    directions: ['스튜디오 운영', '강사 양성 시스템', '온라인 플랫폼', '디지털 콘텐츠', '교육 브랜드 구축'],
+    growth: ['리더십 — 팀을 이끄는 능력', '브랜딩 — 철학이 보이는 브랜드 만들기', '시스템화 — 경험을 구조로 만들기', '장기 비즈니스 구조 설계'],
+    caution: ['수익에만 집중하는 것 — 현장 감각을 잃는 것', '과도한 확장 — 깊이보다 넓이를 택하는 것', '시스템이 철학보다 앞서는 것'],
+    complement: '시스템 안에 당신의 철학이 담겨 있어야 합니다. 효율만 담긴 시스템은 언제든 복제될 수 있습니다. 무엇을 위한 시스템인지가 핵심입니다.'
+  }
+};
+
+const combos = {
+  'healer-educator': { title: 'The Clinical Educator', body: '통증과 두려움을 가진 몸을 읽는 동시에, 그것을 회원이 이해하도록 돕는 강사입니다. 단순히 낫게 해주는 것이 아니라 회원 스스로 자기 몸을 읽는 능력을 갖게 되는 수업 — 이것이 이 조합의 핵심입니다. 물리치료사나 재활 전문가 출신 강사들이 이 조합을 가지는 경우가 많습니다.', directions: ['통증 교육 전문가', '신경계 기반 필라테스 교육', '강사 대상 재활 접근 워크숍', '만성통증 특화 프라이빗'] },
+  'healer-analyst': { title: 'The Clinical Analyst', body: '통증의 원인을 신체 패턴과 보상 움직임 차원에서 읽는 강사입니다. 어디가 아픈지가 아니라 왜 아픈지를 찾고, 그 패턴을 바꾸는 것이 수업의 목표입니다. 재활 기반의 깊은 평가 시스템을 가진 강사로 발전할 수 있습니다.', directions: ['평가 기반 통증 접근', '만성통증 특화 프라이빗', '물리치료 연계 프로그램', '재활 접근 강사 교육'] },
+  'healer-classicalist': { title: 'The Mindful Classicalist', body: '클래식 시스템의 원형 안에서 신경계와 호흡, 회복을 중심에 두는 강사입니다. 조셉 필라테스가 의도한 것 중 많은 부분이 신경계 안정과 연결되어 있다는 것을 알고, 그것을 깊이 있게 전달합니다.', directions: ['클래식 기반 재활 접근', '호흡 & 신경계 워크숍', '중년 / 만성통증 클래식 적용'] },
+  'healer-teacher': { title: 'The Devoted Carer', body: '회원 한 명 한 명의 몸과 마음을 깊이 케어하는 강사입니다. 오랜 관계 안에서 몸의 변화를 함께 봐온 사람들이 주변에 있고, 그 관계가 이 일을 계속하게 만드는 힘입니다. 번아웃 관리와 수익 구조 설계가 가장 중요한 과제입니다.', directions: ['장기 회원 프라이빗', '산전 / 산후 전문', '중년 여성 특화', '소수 정예 케어'] },
+  'healer-strategist': { title: 'The Premium Healer', body: '통증과 회복을 핵심으로 하되, 그것을 시장에서 프리미엄 포지션으로 만들고 싶은 강사입니다. 실력을 포지셔닝으로 연결하는 것 — 이것이 이 조합의 과제이자 강점입니다.', directions: ['고단가 통증 전문 프라이빗', '의료계 연계 포지셔닝', '통증 특화 온라인 콘텐츠'] },
+  'healer-builder': { title: 'The Healing System Builder', body: '통증과 회복을 중심으로 한 교육 시스템이나 브랜드를 만들고 싶은 강사입니다. 단순 레슨을 넘어 더 많은 사람에게 닿을 수 있는 구조를 원합니다.', directions: ['재활 특화 교육 시스템', '통증 교육 콘텐츠 브랜드', '강사 대상 재활 접근 교육'] },
+  'educator-analyst': { title: 'The Movement Scientist', body: '움직임의 원리를 분석하고, 그것을 다른 사람이 이해하도록 전달하는 강사입니다. 이 조합은 강사 교육과 연구 기반 콘텐츠에 가장 강합니다. 복잡한 개념을 명확하게 만드는 능력이 있습니다.', directions: ['움직임 과학 기반 강사 교육', '큐잉 & 해부학 워크숍', '퍼포먼스 코치 교육'] },
+  'educator-classicalist': { title: 'The Philosophy Teacher', body: '클래식 필라테스의 철학을 현대 언어로 번역하여 전달하는 강사입니다. 역사와 원형에 대한 깊은 이해를 가지면서, 그것을 다른 강사들이 이해하도록 돕는 것이 강점입니다.', directions: ['클래식 철학 워크숍', '필라테스 역사 교육', '정통 시스템 강사 교육'] },
+  'educator-teacher': { title: 'The Experiential Teacher', body: '원리를 이해시키면서 동시에 회원이 몸으로 느끼게 만드는 강사입니다. 설명이 감각으로 이어지는 수업 — 이것이 이 조합의 핵심입니다.', directions: ['감각 기반 그룹 수업', '초급 / 중급 교육 프로그램', '강사 멘토링'] },
+  'educator-strategist': { title: 'The Education Entrepreneur', body: '교육 콘텐츠와 지식을 수익화하고 싶은 강사입니다. 가르치는 것을 좋아하면서, 그것이 비즈니스로 작동하는 구조를 원합니다. 온라인 교육 시장에서 강한 포지션을 가질 수 있습니다.', directions: ['온라인 강사 교육 플랫폼', '유료 워크숍 & 세미나', '필라테스 교육 콘텐츠 비즈니스'] },
+  'educator-builder': { title: 'The Curriculum Architect', body: '교육 시스템과 커리큘럼을 설계하고 싶은 강사입니다. 내가 가르치는 방식을 구조화하여 더 많은 사람에게 전달하고 싶은 욕구가 있습니다.', directions: ['강사 양성 프로그램 설계', '필라테스 교육 브랜드', '교육 콘텐츠 시스템 구축'] },
+  'analyst-classicalist': { title: 'The Classical Scientist', body: '클래식 시스템을 생체역학적으로 분석하고, 그 원형의 이유를 과학적으로 이해하는 강사입니다. 전통과 과학이 만나는 지점에 있는 독특한 포지션입니다.', directions: ['클래식 기반 움직임 분석 교육', '연구 기반 정통 티칭', '퍼포먼스 & 클래식 통합 접근'] },
+  'analyst-teacher': { title: 'The Perceptive Teacher', body: '회원의 움직임 패턴을 빠르게 읽고, 그것을 현장에서 즉각적으로 수정하는 강사입니다. 분석력과 현장 감각이 함께 있는 조합입니다.', directions: ['평가 기반 프라이빗', '스포츠 퍼포먼스 코칭', '움직임 교정 전문'] },
+  'analyst-strategist': { title: 'The Performance Strategist', body: '움직임 분석 능력을 프리미엄 서비스로 포지셔닝하고 싶은 강사입니다. 퍼포먼스 향상이나 재활 접근을 고단가 서비스로 만들 수 있는 조합입니다.', directions: ['스포츠 퍼포먼스 전문 코칭', '프리미엄 평가 기반 프라이빗', '선수 대상 컨디셔닝'] },
+  'analyst-builder': { title: 'The System Analyst', body: '움직임 분석 방법론을 시스템화하고 싶은 강사입니다. 평가 체계와 프로그래밍 시스템을 구축하는 것이 방향입니다.', directions: ['평가 시스템 개발', '강사 대상 분석 교육', '움직임 평가 프로토콜 구축'] },
+  'classicalist-teacher': { title: 'The Devoted Classicalist', body: '클래식 철학 안에서 회원과 깊은 관계를 쌓아가는 강사입니다. 원형 움직임을 통해 회원의 몸이 변해가는 것을 오랜 시간에 걸쳐 지켜보는 것이 이 일의 보람입니다.', directions: ['클래식 전문 프라이빗', '장기 회원 기반 스튜디오', '정통 소수 정예 운영'] },
+  'classicalist-strategist': { title: 'The Premium Classicalist', body: '클래식 전문성을 프리미엄 포지션으로 만들고 싶은 강사입니다. "진짜 필라테스"라는 포지셔닝이 실제로 고단가와 연결될 수 있는 조합입니다.', directions: ['클래식 전문 프리미엄 스튜디오', '정통 마스터 트레이닝', '클래식 기반 강사 교육'] },
+  'classicalist-builder': { title: 'The Legacy Builder', body: '클래식 필라테스의 전통을 교육 시스템으로 남기고 싶은 강사입니다. 단순 전달을 넘어 그 철학이 지속되는 구조를 만들고자 합니다.', directions: ['클래식 강사 양성 시스템', '필라테스 역사 교육 콘텐츠', '정통 교육 브랜드 구축'] },
+  'teacher-strategist': { title: 'The Strategic Teacher', body: '현장 감각과 수익 감각을 모두 가진 강사입니다. 회원과의 관계를 기반으로 하되, 그것을 지속 가능한 비즈니스 구조로 만들고 싶습니다.', directions: ['고단가 장기 프라이빗', '소수 정예 멤버십', '커뮤니티 기반 수익 모델'] },
+  'teacher-builder': { title: 'The Community Builder', body: '회원과의 관계를 기반으로 커뮤니티와 시스템을 만들고 싶은 강사입니다. 사람 중심의 브랜드와 구조를 함께 가져갈 수 있는 조합입니다.', directions: ['커뮤니티 기반 스튜디오', '회원 중심 멤버십 시스템', '소규모 강사 양성'] },
+  'strategist-builder': { title: 'The Business Architect', body: '수익 구조와 시스템을 동시에 설계하는 강사입니다. 비즈니스로서의 필라테스에 가장 집중된 조합입니다. 실력이 뒷받침될 때 강력한 포지션이 됩니다.', directions: ['필라테스 비즈니스 시스템 구축', '스튜디오 운영 & 확장', '강사 대상 비즈니스 교육'] }
+};
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+
+function startChecklist() {
+  document.getElementById('mode-select').classList.remove('active');
+  document.getElementById('checklist-wrap').style.display = 'block';
+  document.getElementById('prog-wrap') && updateProgress();
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = (curPart / TOTAL_PARTS) * 100;
+  const fill = document.getElementById('pfill');
+  const lbl = document.getElementById('plbl');
+  if (fill) fill.style.width = pct + '%';
+  if (lbl) lbl.textContent = (curPart + 1) + '/' + TOTAL_PARTS;
+}
+
+function toggleCheck(el, gid, type) {
+  el.classList.toggle('checked');
+  const box = el.querySelector('.cbox');
+  if (el.classList.contains('checked')) {
+    box.textContent = '✓';
+    if (scores[type] !== undefined) scores[type] += 1;
+  } else {
+    box.textContent = '';
+    if (scores[type] !== undefined) scores[type] = Math.max(0, scores[type] - 1);
+  }
+}
+
+function selectOption(el, gid, type) {
+  const siblings = el.parentElement.querySelectorAll('.obtn');
+  siblings.forEach(b => {
+    if (b.classList.contains('selected') && b !== el) {
+      const ot = b.getAttribute('data-type');
+      if (ot && scores[ot] !== undefined && scores[ot] > 0) scores[ot]--;
+    }
+    b.classList.remove('selected');
+  });
+  el.classList.add('selected');
+  el.setAttribute('data-type', type);
+
+  if (gid === 'career') { meta.career = type; return; }
+  if (gid === 'q9')  { extra.moneyStance = type; return; }
+  if (gid === 'q10') { extra.weaponReason = type; return; }
+  if (gid === 'q12') { extra.currentStyle = type; return; }
+  if (gid === 'q13') { extra.wantedStyle = type; return; }
+  if (gid === 'q14') { extra.fear = type; return; }
+  if (gid === 'q7')  { return; }
+  if (scores[type] !== undefined) scores[type] += 2;
+}
+
+function setInt(id, val, type) {
+  const block = document.getElementById(id);
+  block.querySelectorAll('.idot').forEach((d, i) => d.classList.toggle('on', i < val));
+  if (val >= 4 && scores[type] !== undefined) scores[type] += 1;
+}
+
+function goNext() {
+  if (curPart === 0) {
+    meta.name = document.getElementById('inp-name').value.trim() || '익명';
+    meta.email = document.getElementById('inp-email').value.trim() || '';
+    meta.worryText = document.getElementById('inp-worry-text').value.trim() || '';
+  }
+  document.getElementById('part-' + curPart).classList.remove('active');
+  curPart++;
+  if (curPart < TOTAL_PARTS) {
+    document.getElementById('part-' + curPart).classList.add('active');
+    updateProgress();
+    window.scrollTo({top:0, behavior:'smooth'});
+  } else {
+    showResult();
+  }
+}
+
+function goPrev() {
+  if (curPart <= 0) return;
+  document.getElementById('part-' + curPart).classList.remove('active');
+  curPart--;
+  document.getElementById('part-' + curPart).classList.add('active');
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderProfile(type, isPrimary) {
+  const t = typeInfo[type];
+  const badge = isPrimary ? '주요 성향' : '보완 성향';
+  const bodyLines = t.body.split('\n').map(l => `<p style="margin-bottom:.6rem">${l}</p>`).join('');
+  return `
+    <div style="margin-bottom:.75rem">
+      <span class="profile-badge">${badge}</span>
+      <h3 class="profile-name">${t.name}</h3>
+      <p class="profile-tagline">${t.desc}</p>
+      <div class="profile-body">${bodyLines}</div>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-card">
+        <p class="profile-card-title">이런 특징이 있다면</p>
+        <ul>${t.traits.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="profile-card">
+        <p class="profile-card-title">잘 맞는 방향</p>
+        <ul>${t.directions.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="profile-card">
+        <p class="profile-card-title">성장 포인트</p>
+        <ul>${t.growth.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="profile-card warn">
+        <p class="profile-card-title">주의할 점</p>
+        <ul>${t.caution.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="profile-card full" style="border-left:2px solid var(--border2);border-radius:0 var(--radius-lg) var(--radius-lg) 0">
+        <p class="profile-card-title">보완이 필요한 부분</p>
+        <p style="font-size:13px;color:var(--text2);line-height:1.75">${t.complement}</p>
+      </div>
+    </div>`;
+}
+
+function getComboKey(a, b) {
+  const order = ['healer','educator','analyst','classicalist','teacher','strategist','builder'];
+  const i = order.indexOf(a), j = order.indexOf(b);
+  return i < j ? `${a}-${b}` : `${b}-${a}`;
+}
+
+function showResult() {
+  document.getElementById('checklist-wrap').style.display = 'none';
+  showScreen('result-screen');
+
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const top1 = sorted[0][0], top2 = sorted[1][0];
+  const maxS = Math.max(sorted[0][1], 1);
+
+  // 헤더
+  document.getElementById('r-title').textContent = typeInfo[top1].name + ' + ' + typeInfo[top2].name;
+  document.getElementById('r-sub').textContent = typeInfo[top1].desc + '이면서 ' + typeInfo[top2].desc + '입니다.';
+
+  // 점수 바
+  document.getElementById('r-bars').innerHTML = `
+    <div style="margin-bottom:1.5rem">
+      ${sorted.map(([t, s]) => {
+        const pct = Math.round((s / (maxS + 2)) * 100);
+        return `<div class="brow"><span class="blbl">${typeInfo[t].name}</span><div class="btrack"><div class="bfill" style="width:${pct}%"></div></div><span class="bscore">${s}</span></div>`;
+      }).join('')}
+    </div>`;
+
+  // 주요 성향 상세
+  document.getElementById('r-primary-profile').innerHTML = renderProfile(top1, true);
+
+  // 보완 성향 상세
+  document.getElementById('r-secondary-profile').innerHTML = renderProfile(top2, false);
+
+  // 조합 분석
+  const comboKey = getComboKey(top1, top2);
+  const combo = combos[comboKey];
+  if (combo) {
+    document.getElementById('r-combo').innerHTML = `
+      <div class="combo-block">
+        <p class="combo-label">당신의 조합</p>
+        <p class="combo-title">${combo.title}</p>
+        <p class="combo-body">${combo.body}</p>
+        <div class="combo-direction">
+          <p class="combo-direction-title">이 조합에 맞는 방향</p>
+          <div>${combo.directions.map(d => `<span class="dir-tag">${d}</span>`).join('')}</div>
+        </div>
+      </div>`;
+  } else {
+    document.getElementById('r-combo').innerHTML = `
+      <div class="combo-block">
+        <p class="combo-label">당신의 조합</p>
+        <p class="combo-title">${typeInfo[top1].name} + ${typeInfo[top2].name}</p>
+        <p class="combo-body">${typeInfo[top1].desc}이면서 ${typeInfo[top2].desc}인 강사입니다. 두 성향의 강점을 통합할 때 독자적인 색이 생깁니다.</p>
+      </div>`;
+  }
+
+  // 갭/심리 분석
+  const gaps = [];
+  if (top1 === 'strategist' || top2 === 'strategist') {
+    if (extra.weaponReason === 'w_market') gaps.push('클래식이나 재활 공부를 시장 대응 차원에서 접근하고 있군요. 전략적으로 맞는 판단입니다. 단, 철학 없는 전문화는 소비자가 금방 알아챕니다. 무기에 자신의 이야기를 담는 것이 다음 단계입니다.');
+    else if (extra.weaponReason === 'w_premium') gaps.push('단가를 올리고 싶다면 — 포지셔닝은 실력만큼 커뮤니케이션의 문제입니다. 내가 누구에게 무엇을 해주는 사람인지가 명확해야 고단가가 납득됩니다.');
+    if (extra.moneyStance === 's_money_first') gaps.push('돈을 먼저 보는 것은 현실적인 출발점입니다. 지금 가장 수익화하기 쉬운 것과, 가장 오래 할 수 있는 것이 겹치는 지점을 찾는 것이 핵심입니다.');
+    else if (extra.moneyStance === 's_anxiety') gaps.push('수익에 대한 불안이 있군요. 지금 수입이 불안정한 이유가 "실력 부족"인지 "구조 부족"인지를 먼저 구분해보세요. 두 문제는 해결 방법이 완전히 다릅니다.');
+    else if (extra.moneyStance === 's_both') gaps.push('돈과 실력을 모두 잡고 싶다면 — 그 둘이 겹치는 지점, 즉 내가 잘하는 것이 시장에서 필요한 것이기도 한 지점을 찾는 것이 전략의 출발점입니다.');
+  }
+  if (extra.weaponReason === 'w_fear') gaps.push('"안 하면 뒤처질 것 같아서" 배우고 있다면 — 이 불안은 방향을 외부에서 결정하게 만듭니다. 지금 배우는 것이 당신 안에서 공명하는지, 아니면 불안을 달래기 위한 것인지를 한 번 봐주세요.');
+  if (extra.fear === 'f_money') gaps.push('"실력을 쌓아도 돈이 안 될까봐"라는 두려움이 있네요. 실력과 수익 사이의 연결고리 — 포지셔닝과 커뮤니케이션 — 를 아직 못 만들었다는 신호일 수 있습니다. 실력을 가시화하는 방법이 필요합니다.');
+  else if (extra.fear === 'f_market') gaps.push('시장 포화에 대한 두려움이 있네요. 포화된 건 "평범한 필라테스 강사"의 자리입니다. 뚜렷한 색이 있는 강사의 자리는 항상 비어 있습니다. 포화를 두려워하기보다 차별화를 선명하게 하는 것이 답입니다.');
+  else if (extra.fear === 'f_niche') gaps.push('"특정 방향을 택하면 나머지를 잃는다"는 두려움이 있네요. 실제로는 방향이 좁혀질수록 더 뚜렷한 사람에게 더 깊이 닿습니다. 전부를 잡으려는 것이 오히려 아무도 못 잡는 구조일 수 있어요.');
+  else if (extra.fear === 'f_color') gaps.push('"나만의 색이 없다"는 느낌 — 색은 선택하는 게 아니라 깊이 들어가다 보면 보이기 시작합니다. 지금 이 체크리스트 결과가 당신 안에 이미 있는 방향을 보여주고 있을 수 있습니다.');
+  else if (extra.fear === 'f_burnout') gaps.push('이 길을 오래 못 할 것 같다는 두려움이 있네요. 지금 수업 구조가 얼마나 체력에 의존하고 있는지, 그리고 그 구조를 바꿀 수 있는지를 살펴볼 필요가 있습니다. 오래 하는 것은 실력이 아니라 구조의 문제이기도 합니다.');
+  if (extra.currentStyle && extra.wantedStyle && extra.currentStyle !== extra.wantedStyle) {
+    const styleNames = { c_healer:'통증/재활 중심', c_educator:'설명/원리 중심', c_analyst:'분석/패턴 수정 중심', c_classicalist:'클래식 시스템 중심', c_teacher:'관계/신뢰 중심', c_strategist:'결과/효율/수익 중심', c_mixed:'그때그때 다름', w_healer:'통증/신경계 전문', w_educator:'강사 교육/콘텐츠', w_analyst:'움직임 분석 티칭', w_classicalist:'클래식 철학 심화', w_teacher:'소수 회원 장기 케어', w_strategist:'프리미엄 포지셔닝', w_builder:'시스템 & 브랜드' };
+    gaps.push(`현재 수업 방식(${styleNames[extra.currentStyle] || extra.currentStyle})과 원하는 방향(${styleNames[extra.wantedStyle] || extra.wantedStyle}) 사이에 거리가 있네요. 이 갭을 인식하는 것 자체가 변화의 시작입니다. 지금 당장 방향을 바꾸지 않아도, 다음 선택에서 조금씩 원하는 방향으로 기울이는 것으로 시작할 수 있습니다.`);
+  }
+  if (gaps.length === 0) gaps.push('응답 패턴이 꽤 일관적입니다. 이미 방향 감각이 있는 편이에요. 이제 필요한 건 새로운 선택이 아니라 그 방향으로 더 깊이 들어가는 것일 수 있습니다.');
+
+  document.getElementById('r-gap').innerHTML = '<p class="gap-title">지금 나에게 보이는 것들</p>' +
+    gaps.map(g => `<div class="gap-row"><div class="gdot"></div><p class="gtext">${g}</p></div>`).join('');
+
+  // 성찰 질문
+  const rqs = [
+    '지금 내가 하고 있는 것과 하고 싶은 것 사이에 거리가 있다면, 그 거리는 얼마나 되나요?',
+    top1 === 'strategist' ? '수익화에 집중할 때 — 내가 팔고 싶은 것과 시장이 원하는 것이 얼마나 일치하나요?' :
+    top1 === 'healer' ? '나는 회원의 무게를 함께 드는 강사인가요, 아니면 대신 들어주는 강사인가요? 그 차이가 번아웃을 만들기도 합니다.' :
+    top1 === 'educator' ? '회원을 가르치는 것과 강사를 가르치는 것 — 어느 쪽이 더 생생한가요? 그 답이 방향을 알려줍니다.' :
+    top1 === 'analyst' ? '분석이 회원에게 닿고 있나요, 아니면 나 혼자 보고 끝나나요? 분석의 목적지는 항상 회원의 몸이어야 합니다.' :
+    top1 === 'classicalist' ? '클래식에 끌린다면 — 원형에 대한 경외인가요, 현대 해석에 대한 거부감인가요? 그 차이가 유연성을 만듭니다.' :
+    top1 === 'teacher' ? '현장에서 가장 빛난다면 — 그 에너지를 오래 유지할 구조를 갖고 있나요? 감각은 구조가 뒷받침될 때 오래 갑니다.' :
+    '시스템을 만들고 싶다면 — 그 안에 내 철학이 담겨 있나요, 아니면 효율만 담겨 있나요?',
+    `${typeInfo[top1].name}로서 지금 가장 먼저 해야 할 한 가지가 있다면 무엇인가요?`,
+    '10년 후 이 일을 여전히 하고 싶게 만드는 가장 작은 것은 무엇인가요?'
+  ];
+  document.getElementById('r-qs').innerHTML = '<p class="rqt">지금 당신에게 필요한 질문들</p>' +
+    rqs.map(q => `<p class="rq">${q}</p>`).join('');
+
+  saveResponse(top1, top2, sorted);
+}
+
+function saveResponse(top1, top2, sorted) {
+  try {
+    const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const record = {
+      id: 'pim-' + Date.now(),
+      timestamp: new Date().toISOString(),
+      name: meta.name,
+      email: meta.email,
+      career: meta.career,
+      worries: worries.join(' | '),
+      worryText: meta.worryText || '',
+      top1, top2,
+      scores: Object.fromEntries(sorted),
+      fear: extra.fear || '',
+      moneyStance: extra.moneyStance || '',
+      weaponReason: extra.weaponReason || '',
+      currentStyle: extra.currentStyle || '',
+      wantedStyle: extra.wantedStyle || ''
+    };
+    existing.push(record);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+    const toast = document.getElementById('save-toast');
+    toast.style.display = 'block';
+    toast.textContent = '응답이 저장됐습니다.';
+    setTimeout(() => { toast.style.display = 'none'; }, 3000);
+  } catch(e) {
+    console.warn('저장 실패:', e);
+  }
+}
+
+function downloadMyResult() {
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const top1 = sorted[0][0], top2 = sorted[1][0];
+  const t1 = typeInfo[top1], t2 = typeInfo[top2];
+  const comboKey = getComboKey(top1, top2);
+  const combo = combos[comboKey];
+  const now = new Date().toLocaleDateString('ko-KR');
+  const line = '━'.repeat(40);
+
+  let txt = `PILATES IDENTITY MAP — 나만의 색 찾기\n`;
+  txt += `작성일: ${now}   이름: ${meta.name}\n`;
+  txt += `${line}\n\n`;
+
+  txt += `[ 나의 성향 조합 ]\n`;
+  txt += `주요 성향: ${t1.name}  /  보완 성향: ${t2.name}\n`;
+  if (combo) txt += `조합 유형: ${combo.title}\n`;
+  txt += `\n`;
+
+  txt += `${line}\n`;
+  txt += `■ 주요 성향 — ${t1.name}\n`;
+  txt += `${t1.desc}\n\n`;
+  txt += `${t1.body.replace(/\n/g, '\n')}\n\n`;
+  txt += `▸ 이런 특징이 있다면\n`;
+  t1.traits.forEach(x => { txt += `  · ${x}\n`; });
+  txt += `\n▸ 잘 맞는 방향\n`;
+  t1.directions.forEach(x => { txt += `  · ${x}\n`; });
+  txt += `\n▸ 성장 포인트\n`;
+  t1.growth.forEach(x => { txt += `  · ${x}\n`; });
+  txt += `\n▸ 주의할 점\n`;
+  t1.caution.forEach(x => { txt += `  · ${x}\n`; });
+  txt += `\n▸ 보완이 필요한 부분\n  ${t1.complement}\n\n`;
+
+  txt += `${line}\n`;
+  txt += `■ 보완 성향 — ${t2.name}\n`;
+  txt += `${t2.desc}\n\n`;
+  txt += `${t2.body.replace(/\n/g, '\n')}\n\n`;
+  txt += `▸ 이런 특징이 있다면\n`;
+  t2.traits.forEach(x => { txt += `  · ${x}\n`; });
+  txt += `\n▸ 잘 맞는 방향\n`;
+  t2.directions.forEach(x => { txt += `  · ${x}\n`; });
+  txt += `\n▸ 성장 포인트\n`;
+  t2.growth.forEach(x => { txt += `  · ${x}\n`; });
+  txt += `\n▸ 주의할 점\n`;
+  t2.caution.forEach(x => { txt += `  · ${x}\n`; });
+  txt += `\n▸ 보완이 필요한 부분\n  ${t2.complement}\n\n`;
+
+  if (combo) {
+    txt += `${line}\n`;
+    txt += `■ 조합 분석 — ${combo.title}\n\n`;
+    txt += `${combo.body}\n\n`;
+    txt += `▸ 이 조합에 맞는 방향\n`;
+    combo.directions.forEach(x => { txt += `  · ${x}\n`; });
+    txt += `\n`;
+  }
+
+  txt += `${line}\n`;
+  txt += `■ 성향 점수 상세\n`;
+  sorted.forEach(([t, s]) => { txt += `  ${typeInfo[t].name}: ${s}점\n`; });
+  txt += `\n`;
+
+  txt += `${line}\n`;
+  txt += `■ 지금 나에게 필요한 질문들\n\n`;
+  txt += `· 지금 내가 하고 있는 것과 하고 싶은 것 사이에 거리가 있다면, 그 거리는 얼마나 되나요?\n`;
+  txt += `· ${t1.name}로서 지금 가장 먼저 해야 할 한 가지가 있다면 무엇인가요?\n`;
+  txt += `· 10년 후 이 일을 여전히 하고 싶게 만드는 가장 작은 것은 무엇인가요?\n`;
+
+  const blob = new Blob([txt], {type: 'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `pilates-identity-${meta.name}-${now.replace(/\./g,'-')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function showAdminLogin() {
+  showScreen('mode-select');
+  document.getElementById('mode-select').classList.remove('active');
+  showScreen('admin-login');
+}
+
+function checkAdminPw() {
+  const pw = document.getElementById('admin-pw-input').value;
+  if (pw === ADMIN_PW) {
+    document.getElementById('pw-error').style.display = 'none';
+    showScreen('admin-screen');
+    loadAdminDashboard();
+  } else {
+    document.getElementById('pw-error').style.display = 'block';
+  }
+}
+
+function loadAdminDashboard() {
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const total = data.length;
+  const typeCounts = {};
+  Object.keys(typeInfo).forEach(t => typeCounts[t] = 0);
+  data.forEach(d => { if(typeCounts[d.top1] !== undefined) typeCounts[d.top1]++; });
+  const topEntry = Object.entries(typeCounts).sort((a,b) => b[1]-a[1])[0];
+  const stratPct = total ? Math.round((typeCounts.strategist / total) * 100) : 0;
+
+  document.getElementById('admin-stats').innerHTML = `
+    <div class="stat-card"><p class="stat-lbl">총 응답 수</p><p class="stat-num">${total}</p></div>
+    <div class="stat-card"><p class="stat-lbl">1위 유형</p><p class="stat-num sm">${topEntry ? typeInfo[topEntry[0]].name : '—'}</p></div>
+    <div class="stat-card"><p class="stat-lbl">Strategist 비율</p><p class="stat-num">${total ? stratPct + '%' : '—'}</p></div>
+  `;
+
+  const maxC = Math.max(...Object.values(typeCounts), 1);
+  document.getElementById('type-dist').innerHTML = Object.entries(typeCounts)
+    .sort((a,b) => b[1]-a[1])
+    .map(([t, n]) => `
+      <div class="td-row">
+        <span class="td-lbl">${typeInfo[t].name}</span>
+        <div class="td-bar"><div class="td-fill" style="width:${Math.round((n/maxC)*100)}%"></div></div>
+        <span class="td-n">${n}</span>
+      </div>`).join('');
+
+  renderAdminList();
+}
+
+function renderAdminList() {
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const search = (document.getElementById('search-input').value || '').toLowerCase();
+  const typeF = document.getElementById('type-filter').value;
+  const careerF = document.getElementById('career-filter').value;
+
+  const filtered = data.filter(d => {
+    const matchSearch = !search || (d.name||'').toLowerCase().includes(search) || (d.email||'').toLowerCase().includes(search);
+    const matchType = !typeF || d.top1 === typeF || d.top2 === typeF;
+    const matchCareer = !careerF || d.career === careerF;
+    return matchSearch && matchType && matchCareer;
+  }).reverse();
+
+  if (filtered.length === 0) {
+    document.getElementById('admin-list').innerHTML = '<div class="empty-state">조건에 맞는 응답이 없습니다.</div>';
+    return;
+  }
+
+  document.getElementById('admin-list').innerHTML = filtered.map(d => {
+    const scoreStr = Object.entries(d.scores||{}).sort((a,b)=>b[1]-a[1]).map(([t,s])=>`${typeInfo[t]?.name||t}:${s}`).join(' · ');
+    return `<div class="admin-entry">
+      <p class="ae-name">${d.name || '익명'}</p>
+      <p class="ae-meta">${d.email || '이메일 없음'} · ${d.career || '경력 미입력'} · ${new Date(d.timestamp).toLocaleDateString('ko-KR')}</p>
+      <p class="ae-types">
+        <span class="tag-badge">${typeInfo[d.top1]?.name || d.top1}</span>
+        <span class="tag-badge">${typeInfo[d.top2]?.name || d.top2}</span>
+        ${d.fear ? '<span class="tag-badge">두려움: ' + d.fear + '</span>' : ''}
+        ${d.moneyStance ? '<span class="tag-badge">' + d.moneyStance + '</span>' : ''}
+      </p>
+      <p class="ae-scores">${scoreStr}</p>
+    </div>`;
+  }).join('');
+}
+
+function downloadCSV() {
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  if (!data.length) { alert('다운로드할 데이터가 없습니다.'); return; }
+  const headers = ['이름','이메일','경력','날짜','주요성향','보완성향','고민(선택지)','고민(직접입력)','healer','educator','analyst','classicalist','teacher','strategist','builder','두려움','수익관','전문화이유','현재방식','원하는방향'];
+  const rows = data.map(d => [
+    d.name, d.email, d.career,
+    new Date(d.timestamp).toLocaleDateString('ko-KR'),
+    typeInfo[d.top1]?.name || d.top1,
+    typeInfo[d.top2]?.name || d.top2,
+    d.worries || '',
+    d.worryText || '',
+    d.scores?.healer||0, d.scores?.educator||0, d.scores?.analyst||0,
+    d.scores?.classicalist||0, d.scores?.teacher||0, d.scores?.strategist||0, d.scores?.builder||0,
+    d.fear, d.moneyStance, d.weaponReason, d.currentStyle, d.wantedStyle
+  ]);
+  const csv = [headers, ...rows].map(r => r.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob(['\uFEFF' + csv], {type: 'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'pilates-identity-responses.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function clearAllData() {
+  if (!confirm('모든 응답 데이터를 삭제하시겠습니까?\n이 작업은 되돌릴 수 없습니다.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  loadAdminDashboard();
+}
+
+function restartChecklist() {
+  Object.keys(scores).forEach(k => scores[k] = 0);
+  Object.keys(extra).forEach(k => extra[k] = null);
+  meta = {name:'', email:'', career:'', worryText:''};
+  worries = [];
+  curPart = 0;
+  document.querySelectorAll('.part').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.obtn').forEach(b => { b.classList.remove('selected'); b.removeAttribute('data-type'); });
+  document.querySelectorAll('.ci').forEach(c => { c.classList.remove('checked'); c.querySelector('.cbox').textContent = ''; });
+  document.querySelectorAll('.idot').forEach(d => d.classList.remove('on'));
+  document.getElementById('inp-name').value = '';
+  document.getElementById('inp-email').value = '';
+  document.getElementById('part-0').classList.add('active');
+  showScreen('mode-select');
+  document.getElementById('mode-select').classList.remove('active');
+  document.getElementById('checklist-wrap').style.display = 'block';
+  const prog = document.querySelector('.prog-wrap');
+  if (prog) prog.style.display = 'flex';
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
